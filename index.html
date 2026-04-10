@@ -250,10 +250,10 @@
 
 <nav>
   <button class="active" onclick="showTab('consolidado',this)">Consolidado</button>
+  <button onclick="showTab('categorias',this)">Por Categoria</button>
   <button onclick="showTab('armazem',this)">Armazém</button>
   <button onclick="showTab('vitrine',this)">Vitrines</button>
   <button onclick="showTab('ct',this)">CT — Moema</button>
-  <button onclick="showTab('categorias',this)">Por Categoria</button>
 </nav>
 
 <main>
@@ -295,9 +295,9 @@
       <div class="m-sub">R$ 621.400</div>
     </div>
     <div class="metric-card purple">
-      <div class="m-label">CT — Moema</div>
+      <div class="m-label" data-i18n="m_ct">CT — Moema</div>
       <div class="m-value">13</div>
-      <div class="m-sub">R$ 489.590 parcial</div>
+      <div class="m-sub" data-i18n="m_ct_sub">R$ 489.590 parcial</div>
     </div>
   </div>
 
@@ -307,9 +307,9 @@
     <div class="status-card">
       <div class="status-icon" style="background:#e6f7ef">🏭</div>
       <div class="status-info">
-        <div class="status-name">Armazém</div>
+        <div class="status-name" data-i18n="s_arm">Armazém</div>
         <div class="status-num" style="color:var(--green)">88</div>
-        <div class="status-val">R$ 4.654.000</div>
+        <div class="status-val" data-i18n="s_arm_sub">R$ 4.654.000</div>
       </div>
     </div>
     <div class="status-card">
@@ -317,15 +317,15 @@
       <div class="status-info">
         <div class="status-name" data-i18n="s_vit2">Vitrines (parceiros)</div>
         <div class="status-num" style="color:var(--blue)">16</div>
-        <div class="status-val">R$ 621.400</div>
+        <div class="status-val" data-i18n="s_vit2_sub">R$ 621.400</div>
       </div>
     </div>
     <div class="status-card">
       <div class="status-icon" style="background:#f0ecfb">📍</div>
       <div class="status-info">
-        <div class="status-name">CT — Moema</div>
+        <div class="status-name" data-i18n="s_ct2">CT — Moema</div>
         <div class="status-num" style="color:var(--purple)">13</div>
-        <div class="status-val">R$ 489.590 *parcial</div>
+        <div class="status-val" data-i18n="s_ct2_sub">R$ 489.590 *parcial</div>
       </div>
     </div>
   </div>
@@ -338,7 +338,7 @@
     <!-- Donut: composição por status (valor) -->
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
       <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px" data-i18n="d_status_title">Composição do estoque — por valor</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:16px">100% = R$ 5.764.990 identificados</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:16px" data-i18n="d_status_sub">100% = R$ 5.764.990 identificados</div>
       <div style="display:flex;align-items:center;gap:24px">
         <div style="position:relative;flex-shrink:0">
           <canvas id="donut-status" width="160" height="160"></canvas>
@@ -354,7 +354,7 @@
     <!-- Donut: composição por local (valor) -->
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px">
       <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px" data-i18n="d_local_title">Composição do estoque — por local</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:16px">100% = R$ 5.764.990 identificados</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:16px" data-i18n="d_local_sub">100% = R$ 5.764.990 identificados</div>
       <div style="display:flex;align-items:center;gap:24px">
         <div style="position:relative;flex-shrink:0">
           <canvas id="donut-local" width="160" height="160"></canvas>
@@ -372,7 +372,7 @@
   <div class="section-title" style="font-size:16px;margin-bottom:4px" data-i18n="s_catval">Valor por categoria</div>
   <div class="section-sub" style="margin-bottom:16px" data-i18n="s_catval_sub">Todos os locais consolidados — ordenado por valor</div>
   <div class="bar-section" id="cat-bars"></div>
-  <div class="alert-note">⚠ Modelos sem preço na tabela (VI-16A, SM-500, SM-DMI16, 7210E, SACO, S903PZ, Mymzd600) não integram o valor total — o valor real é superior ao apresentado.</div>
+  <div class="alert-note"><span data-i18n="alert1">⚠ Modelos sem preço na tabela (VI-16A, SM-500, SM-DMI16, 7210E, SACO, S903PZ, Mymzd600) não integram o valor total — o valor real é superior ao apresentado.</span></div>
 </div>
 
 <!-- ARMAZÉM -->
@@ -403,19 +403,19 @@
   </div>
 
   <div class="divider"></div>
-  <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px">Por categoria — armazém</div>
+  <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px" data-i18n="a_categ">Por categoria — armazém</div>
   <div class="sb-legend" style="margin-bottom:16px">
-    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--green)"></span>Disponível</span>
-    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--amber)"></span>Reservado</span>
-    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--red)"></span>Reforma</span>
+    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--green)"></span><span data-i18n="a_disp_leg">Disponível</span></span>
+    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--amber)"></span><span data-i18n="a_res_leg">Reservado</span></span>
+    <span class="sb-leg-item"><span class="sb-dot" style="background:var(--red)"></span><span data-i18n="a_ref_leg">Reforma</span></span>
   </div>
   <div id="armazem-cat-list"></div>
 
   <div class="divider"></div>
   <div class="table-wrap">
-    <div class="table-head"><span class="table-head-title" data-i18n="a_tbl_disp">Disponíveis — por modelo</span><span class="table-head-count">58 unidades</span></div>
+    <div class="table-head"><span class="table-head-title" data-i18n="a_tbl_disp">Disponíveis — por modelo</span><span class="table-head-count" data-i18n="a_tbl_disp_count">58 unidades</span></div>
     <table>
-      <thead><tr><th>Categoria</th><th>Modelo</th><th>Qtd</th><th>Preço Un</th><th>Total</th></tr></thead>
+      <thead><tr><th data-i18n="th_cat">Categoria</th><th data-i18n="th_mod">Modelo</th><th data-i18n="th_qtd">Qtd</th><th data-i18n="th_pun">Preço Un</th><th data-i18n="th_tot">Total</th></tr></thead>
       <tbody>
         <tr><td>Laminadora</td><td>SM-370A</td><td>14</td><td>R$ 36.000</td><td><b>R$ 504.000</b></td></tr>
         <tr><td>Amassadeira</td><td>SM2-80T</td><td>5</td><td>R$ 89.000</td><td><b>R$ 445.000</b></td></tr>
@@ -441,9 +441,9 @@
   </div>
 
   <div class="table-wrap">
-    <div class="table-head"><span class="table-head-title">Em Reforma</span><span class="table-head-count">13 unidades</span></div>
+    <div class="table-head"><span class="table-head-title" data-i18n="a_tbl_ref">Em Reforma</span><span class="table-head-count" data-i18n="a_tbl_ref_count">13 unidades</span></div>
     <table>
-      <thead><tr><th>Categoria</th><th>Modelo</th><th>Problema</th><th>Valor</th></tr></thead>
+      <thead><tr><th data-i18n="th_cat">Categoria</th><th data-i18n="th_mod">Modelo</th><th data-i18n="th_prob">Problema</th><th data-i18n="th_val">Valor</th></tr></thead>
       <tbody>
         <tr><td>Divisora</td><td>Hidráulica</td><td>Em reforma</td><td style="color:var(--red);font-weight:600">R$ 173.000</td></tr>
         <tr><td>Boleadora</td><td>SM-936</td><td>Precisa limpeza</td><td style="color:var(--red);font-weight:600">R$ 67.000</td></tr>
@@ -465,7 +465,7 @@
 <!-- VITRINES -->
 <div class="panel" id="panel-vitrine">
   <div class="section-title" data-i18n="v_title">Vitrines — Parceiros</div>
-  <div class="section-sub">16 máquinas alocadas em parceiros / escolas · R$ 621.400</div>
+  <div class="section-sub" data-i18n="v_sub">16 máquinas alocadas em parceiros / escolas · R$ 621.400</div>
   <div class="metrics">
     <div class="metric-card blue">
       <div class="m-label" data-i18n="v_ativos">Parceiros ativos</div>
@@ -487,7 +487,7 @@
   <!-- Bar 100% por parceiro (valor) -->
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:20px">
     <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px" data-i18n="v_bar_title">Distribuição por parceiro — valor</div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:16px">100% = R$ 621.400 em máquinas com preço identificado</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:16px" data-i18n="v_bar_sub">100% = R$ 621.400 em máquinas com preço identificado</div>
     <div id="vitrine-bar-100" style="height:32px;border-radius:6px;overflow:hidden;display:flex;margin-bottom:12px"></div>
     <div id="vitrine-bar-legend" style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px"></div>
   </div>
@@ -496,7 +496,7 @@
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px">
     <div style="padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg3);display:flex;justify-content:space-between;align-items:center">
       <span style="font-size:13px;font-weight:700;color:var(--navy)" data-i18n="v_rank_title">Ranking de parceiros</span>
-      <span style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">ordenado por valor</span>
+      <span style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace" data-i18n="v_rank_sub">ordenado por valor</span>
     </div>
 
     <!-- Alex -->
@@ -644,7 +644,7 @@
     <div style="display:grid;grid-template-columns:32px 1fr;gap:0;align-items:center;opacity:.5">
       <div style="display:flex;align-items:center;justify-content:center;background:var(--bg3);font-size:11px;font-weight:800;color:var(--muted2);border-right:1px solid var(--border);align-self:stretch">—</div>
       <div style="padding:12px 16px;display:flex;align-items:center;gap:10px">
-        <span style="font-size:11px;color:var(--muted);font-weight:600">Sem máquinas:</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:600" data-i18n="v_sem_label">Sem máquinas:</span>
         <span class="badge b-gray">#9 Diego Losano</span>
         <span class="badge b-gray">#10 Fred</span>
         <span class="badge b-gray">#11 Royal</span>
@@ -656,7 +656,7 @@
 <!-- CT MOEMA -->
 <div class="panel" id="panel-ct">
   <div class="section-title" data-i18n="ct_title">CT — Moema</div>
-  <div class="section-sub">13 itens · "em moema" / "vai pra moema" + vitrine Latine</div>
+  <div class="section-sub" data-i18n="ct_sub">13 itens · "em moema" / "vai pra moema" + vitrine Latine</div>
   <div class="metrics">
     <div class="metric-card purple">
       <div class="m-label" data-i18n="ct_total">Total de itens</div>
@@ -666,13 +666,13 @@
     <div class="metric-card purple">
       <div class="m-label" data-i18n="ct_val">Valor identificado</div>
       <div class="m-value" style="font-size:20px">R$ 489.590</div>
-      <div class="m-sub">Parcial — 2 modelos sem preço</div>
+      <div class="m-sub" data-i18n="ct_val_sub">Parcial — 2 modelos sem preço</div>
     </div>
   </div>
   <div class="table-wrap">
-    <div class="table-head"><span class="table-head-title">Em trânsito (via sheets de equipamento)</span><span class="table-head-count">6 itens</span></div>
+    <div class="table-head"><span class="table-head-title" data-i18n="ct_tbl1">Em trânsito (via sheets de equipamento)</span><span class="table-head-count" data-i18n="ct_tbl1_count">6 itens</span></div>
     <table>
-      <thead><tr><th>Categoria</th><th>Modelo</th><th>Status original</th><th>Valor</th></tr></thead>
+      <thead><tr><th data-i18n="th_cat">Categoria</th><th data-i18n="th_mod">Modelo</th><th data-i18n="th_status">Status original</th><th data-i18n="th_val">Valor</th></tr></thead>
       <tbody>
         <tr><td>Fermentadora</td><td>DC-36S (YASUR)</td><td><span class="badge b-purple">Em Moema</span></td><td><b>R$ 79.200</b></td></tr>
         <tr><td>Batedeira</td><td>SM-401S</td><td><span class="badge b-purple">Vai pra Moema</span></td><td><b>R$ 34.000</b></td></tr>
@@ -684,9 +684,9 @@
     </table>
   </div>
   <div class="table-wrap">
-    <div class="table-head"><span class="table-head-title">Vitrine Latine — alocado no CT</span><span class="table-head-count">7 máquinas</span></div>
+    <div class="table-head"><span class="table-head-title" data-i18n="ct_tbl2">Vitrine Latine — alocado no CT</span><span class="table-head-count" data-i18n="ct_tbl2_count">7 máquinas</span></div>
     <table>
-      <thead><tr><th>Modelo</th><th>Equipamento</th><th>Valor</th></tr></thead>
+      <thead><tr><th data-i18n="th_mod">Modelo</th><th data-i18n="th_equip">Equipamento</th><th data-i18n="th_val">Valor</th></tr></thead>
       <tbody>
         <tr><td>DC-36SA</td><td>Câmara Climática</td><td><b>R$ 93.000</b></td></tr>
         <tr><td>SM2-50T</td><td>Amassadeira</td><td><b>R$ 79.000</b></td></tr>
@@ -698,17 +698,17 @@
       </tbody>
     </table>
   </div>
-  <div class="alert-note">⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.</div>
+  <div class="alert-note"><span data-i18n="ct_note">⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.</span></div>
 </div>
 
 <!-- CATEGORIAS -->
 <div class="panel" id="panel-categorias">
   <div class="section-title" data-i18n="k_title">Por Categoria</div>
-  <div class="section-sub">Todos os locais consolidados — ordenado por valor total</div>
+  <div class="section-sub" data-i18n="k_sub">Todos os locais consolidados — ordenado por valor total</div>
   <div class="table-wrap">
-    <div class="table-head"><span class="table-head-title">Resumo por tipo de equipamento</span><span class="table-head-count">117 total</span></div>
+    <div class="table-head"><span class="table-head-title" data-i18n="k_tbl">Resumo por tipo de equipamento</span><span class="table-head-count" data-i18n="k_tbl_count">117 total</span></div>
     <table>
-      <thead><tr><th>Categoria</th><th>Total</th><th>Disponível</th><th>Reservado</th><th>Reforma</th><th>Vitrine</th><th>CT</th><th>Valor total</th><th>Distribuição</th></tr></thead>
+      <thead id="cat-thead"><tr><th data-i18n="th_cat">Categoria</th><th>Total</th><th data-i18n="th_disp2">Disponível</th><th data-i18n="th_res2">Reservado</th><th data-i18n="th_ref2">Reforma</th><th data-i18n="th_vit2">Vitrine</th><th data-i18n="th_ct2">CT</th><th data-i18n="th_tot_val">Valor total</th><th data-i18n="th_dist">Distribuição</th></tr></thead>
       <tbody id="cat-table-body"></tbody>
     </table>
   </div>
@@ -717,6 +717,7 @@
 </main>
 
 <script>
+// ── DATA ────────────────────────────────────────────────────
 const catData = [
   { name:'Laminadora',      total:31, disp:21, res:9,  ref:1,  vit:2, ct:1, valor:1486000 },
   { name:'Amassadeira',     total:29, disp:12, res:4,  ref:6,  vit:6, ct:1, valor:1356000 },
@@ -732,8 +733,112 @@ const catData = [
   { name:'Outros / CT',     total:9,  disp:0,  res:0,  ref:0,  vit:2, ct:7, valor:0       },
 ];
 
+// ── I18N ────────────────────────────────────────────────────
+const i18n = {
+  pt: {
+    nav0:'Consolidado', nav1:'Armazém', nav2:'Vitrines', nav3:'CT — Moema', nav4:'Por Categoria',
+    hItems:'117 equipamentos',
+    c_title:'Visão Consolidada',
+    c_sub:'Todos os locais · todas as categorias · referência 31/03/2026',
+    m_total_eq:'Total de equipamentos', m_total_eq_sub:'Grande porte + vitrines + CT',
+    m_total_val:'Valor total identificado', m_total_val_sub:'Modelos s/ preço não incluídos',
+    m_disp:'Disponíveis', m_res:'Reservados / Vendidos', m_ref:'Em Reforma', m_vit:'Em Vitrine', m_ct:'CT — Moema',
+    m_disp_sub:'R$ 3.311.000', m_res_sub:'R$ 533.400', m_ref_sub:'R$ 701.600', m_vit_sub:'R$ 621.400', m_ct_sub:'R$ 489.590 parcial',
+    s_local:'Distribuição por local',
+    s_arm:'Armazém', s_arm_sub:'R$ 4.654.000',
+    s_vit2:'Vitrines (parceiros)', s_vit2_sub:'R$ 621.400',
+    s_ct2:'CT — Moema', s_ct2_sub:'R$ 489.590 *parcial',
+    s_catval:'Valor por categoria', s_catval_sub:'Todos os locais consolidados — ordenado por valor',
+    d_status_title:'Composição do estoque — por valor', d_status_sub:'100% = R$ 5.764.990 identificados',
+    d_local_title:'Composição do estoque — por local',  d_local_sub:'100% = R$ 5.764.990 identificados',
+    a_title:'Armazém', a_sub:'88 equipamentos · estoque físico próprio',
+    a_disp:'Disponível', a_disp_sub:'R$ 3.311.000',
+    a_res:'Reservado / Vendido', a_res_sub:'R$ 533.400',
+    a_ref:'Em Reforma', a_ref_sub:'R$ 701.600',
+    a_outros:'Outros', a_outros_sub:'R$ 108.000',
+    a_categ:'Por categoria — armazém',
+    a_disp_leg:'Disponível', a_res_leg:'Reservado', a_ref_leg:'Reforma',
+    a_tbl_disp:'Disponíveis — por modelo', a_tbl_disp_count:'58 unidades',
+    a_tbl_ref:'Em Reforma', a_tbl_ref_count:'13 unidades',
+    th_cat:'Categoria', th_mod:'Modelo', th_qtd:'Qtd', th_pun:'Preço Un', th_tot:'Total',
+    th_prob:'Problema', th_val:'Valor',
+    v_title:'Vitrines — Parceiros', v_sub:'16 máquinas alocadas em parceiros / escolas · R$ 621.400',
+    v_ativos:'Parceiros ativos', v_ativos_sub:'de 11 cadastrados',
+    v_maq:'Máquinas em vitrine', v_maq_sub:'R$ 621.400',
+    v_sem:'Sem máquinas cadastradas', v_sem_sub:'Diego, Fred, Royal + KIO*',
+    v_bar_title:'Distribuição por parceiro — valor',
+    v_bar_sub:'100% = R$ 621.400 em máquinas com preço identificado',
+    v_rank_title:'Ranking de parceiros', v_rank_sub:'ordenado por valor',
+    v_maq_label:'maq.', v_sem_label:'Sem máquinas:',
+    ct_title:'CT — Moema', ct_sub:'13 itens · "em moema" / "vai pra moema" + vitrine Latine',
+    ct_total:'Total de itens', ct_total_sub:'Trânsito + Latine',
+    ct_val:'Valor identificado', ct_val_sub:'Parcial — 2 modelos sem preço',
+    ct_tbl1:'Em trânsito (via sheets de equipamento)', ct_tbl1_count:'6 itens',
+    ct_tbl2:'Vitrine Latine — alocado no CT', ct_tbl2_count:'7 máquinas',
+    th_equip:'Equipamento', th_status:'Status original',
+    ct_note:'⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.',
+    k_title:'Por Categoria', k_sub:'Todos os locais consolidados — ordenado por valor total',
+    k_tbl:'Resumo por tipo de equipamento', k_tbl_count:'117 total',
+    th_tot_val:'Valor total', th_disp2:'Disponível', th_res2:'Reservado', th_ref2:'Reforma', th_vit2:'Vitrine', th_ct2:'CT', th_dist:'Distribuição',
+    alert1:'⚠ Modelos sem preço na tabela (VI-16A, SM-500, SM-DMI16, 7210E, SACO, S903PZ, Mymzd600) não integram o valor total — o valor real é superior ao apresentado.',
+    alert2:'⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.',
+  },
+  zh: {
+    nav0:'總覽', nav1:'倉庫', nav2:'展示點', nav3:'CT — 莫瑪', nav4:'按類別',
+    hItems:'117 台設備',
+    c_title:'綜合總覽',
+    c_sub:'所有地點 · 所有類別 · 參考日期 31/03/2026',
+    m_total_eq:'設備總數', m_total_eq_sub:'大型設備 + 展示點 + CT',
+    m_total_val:'已識別總價值', m_total_val_sub:'未列價格型號不計入',
+    m_disp:'可售庫存', m_res:'已預訂／已售出', m_ref:'維修中', m_vit:'展示中', m_ct:'CT — 莫瑪',
+    m_disp_sub:'R$ 3.311.000', m_res_sub:'R$ 533.400', m_ref_sub:'R$ 701.600', m_vit_sub:'R$ 621.400', m_ct_sub:'R$ 489.590（部分）',
+    s_local:'按地點分佈',
+    s_arm:'倉庫', s_arm_sub:'R$ 4.654.000',
+    s_vit2:'展示點（合作夥伴）', s_vit2_sub:'R$ 621.400',
+    s_ct2:'CT — 莫瑪', s_ct2_sub:'R$ 489.590 *部分',
+    s_catval:'按類別統計價值', s_catval_sub:'所有地點合併 — 按價值排序',
+    d_status_title:'庫存構成 — 按狀態', d_status_sub:'100% = R$ 5.764.990（已識別）',
+    d_local_title:'庫存構成 — 按地點',  d_local_sub:'100% = R$ 5.764.990（已識別）',
+    a_title:'倉庫', a_sub:'88 台設備 · 自有實體庫存',
+    a_disp:'可售', a_disp_sub:'R$ 3.311.000',
+    a_res:'已預訂／已售', a_res_sub:'R$ 533.400',
+    a_ref:'維修中', a_ref_sub:'R$ 701.600',
+    a_outros:'其他', a_outros_sub:'R$ 108.000',
+    a_categ:'按類別 — 倉庫',
+    a_disp_leg:'可售', a_res_leg:'已預訂', a_ref_leg:'維修中',
+    a_tbl_disp:'可售設備 — 按型號', a_tbl_disp_count:'58 台',
+    a_tbl_ref:'維修中設備', a_tbl_ref_count:'13 台',
+    th_cat:'類別', th_mod:'型號', th_qtd:'數量', th_pun:'單價', th_tot:'小計',
+    th_prob:'問題說明', th_val:'價值',
+    v_title:'展示點 — 合作夥伴', v_sub:'16 台設備分配於合作夥伴／學校 · R$ 621.400',
+    v_ativos:'活躍合作夥伴', v_ativos_sub:'共 11 個已登記',
+    v_maq:'展示中設備', v_maq_sub:'R$ 621.400',
+    v_sem:'無設備登記', v_sem_sub:'Diego、Fred、Royal + KIO*',
+    v_bar_title:'合作夥伴分佈 — 按價值',
+    v_bar_sub:'100% = R$ 621.400（已有價格設備）',
+    v_rank_title:'合作夥伴排名', v_rank_sub:'按價值排序',
+    v_maq_label:'台', v_sem_label:'無設備：',
+    ct_title:'CT — 莫瑪', ct_sub:'13 項 · 「在莫瑪」/「前往莫瑪」+ Latine 展示',
+    ct_total:'設備總數', ct_total_sub:'在途 + Latine',
+    ct_val:'已識別價值', ct_val_sub:'部分 — 2 個型號無報價',
+    ct_tbl1:'在途設備（來自各設備工作表）', ct_tbl1_count:'6 項',
+    ct_tbl2:'Latine 展示 — 分配至 CT', ct_tbl2_count:'7 台',
+    th_equip:'設備名稱', th_status:'原始狀態',
+    ct_note:'⚠ Latine（#6）歸類為 CT（莫瑪）。Aux 表中仍有 2 個型號無報價（VI-16A、SM-500）— R$ 489.590 的價值可能被低估。',
+    k_title:'按類別', k_sub:'所有地點合併 — 按總價值排序',
+    k_tbl:'按設備類型彙總', k_tbl_count:'共 117 台',
+    th_tot_val:'總價值', th_disp2:'可售', th_res2:'已預訂', th_ref2:'維修', th_vit2:'展示', th_ct2:'CT', th_dist:'分佈',
+    alert1:'⚠ 以下型號在 Aux 表中無報價（VI-16A、SM-500、SM-DMI16、7210E、SACO、S903PZ、Mymzd600），不計入總價值 — 實際庫存價值高於所示數字。',
+    alert2:'⚠ Latine（#6）歸類為 CT（莫瑪）。Aux 表中仍有 2 個型號無報價（VI-16A、SM-500）— R$ 489.590 的價值可能被低估。',
+  }
+};
+
+let currentLang = 'pt';
+
+// ── HELPERS ─────────────────────────────────────────────────
 const fmtBRL = v => v > 0 ? 'R$ ' + v.toLocaleString('pt-BR') : '—';
 
+// ── FUNCTIONS ───────────────────────────────────────────────
 function buildCatBars() {
   const maxVal = Math.max(...catData.map(d=>d.valor));
   const c = document.getElementById('cat-bars');
@@ -891,8 +996,11 @@ function buildArmazemCat() {
 }
 
 function buildCatTable() {
+  const t = i18n[currentLang] || i18n.pt;
   const sorted = [...catData].sort((a,b)=>b.valor-a.valor);
   const tbody = document.getElementById('cat-table-body');
+  if (!tbody) return;
+  tbody.innerHTML = '';
   sorted.forEach(d => {
     const t = d.total;
     const dp=t>0?d.disp/t*100:0, rp=t>0?d.res/t*100:0, rfp=t>0?d.ref/t*100:0, vp=t>0?d.vit/t*100:0, ctp=t>0?d.ct/t*100:0;
@@ -923,119 +1031,100 @@ function showTab(id, btn) {
   btn.classList.add('active');
 }
 
-buildCatBars();
-buildArmazemCat();
-buildCatTable();
-buildDonuts();
-buildVitrineBar();
-
-// ── I18N ──────────────────────────────────────────────────────
-const i18n = {
-  pt: {
-    nav0:'Consolidado', nav1:'Armazém', nav2:'Vitrines', nav3:'CT — Moema', nav4:'Por Categoria',
-    hItems:'117 equipamentos',
-    c_title:'Visão Consolidada',
-    c_sub:'Todos os locais · todas as categorias · referência 31/03/2026',
-    m_total_eq:'Total de equipamentos', m_total_eq_sub:'Grande porte + vitrines + CT',
-    m_total_val:'Valor total identificado', m_total_val_sub:'Modelos s/ preço não incluídos',
-    m_disp:'Disponíveis', m_res:'Reservados / Vendidos', m_ref:'Em Reforma', m_vit:'Em Vitrine', m_ct:'CT — Moema',
-    m_disp_sub:'R$ 3.311.000', m_res_sub:'R$ 533.400', m_ref_sub:'R$ 701.600', m_vit_sub:'R$ 621.400', m_ct_sub:'R$ 489.590 parcial',
-    s_local:'Distribuição por local',
-    s_arm:'Armazém', s_arm_sub:'R$ 4.654.000',
-    s_vit2:'Vitrines (parceiros)', s_vit2_sub:'R$ 621.400',
-    s_ct2:'CT — Moema', s_ct2_sub:'R$ 489.590 *parcial',
-    s_catval:'Valor por categoria', s_catval_sub:'Todos os locais consolidados — ordenado por valor',
-    d_status_title:'Composição do estoque — por valor', d_status_sub:'100% = R$ 5.764.990 identificados',
-    d_local_title:'Composição do estoque — por local',  d_local_sub:'100% = R$ 5.764.990 identificados',
-    a_title:'Armazém', a_sub:'88 equipamentos · estoque físico próprio',
-    a_disp:'Disponível', a_disp_sub:'R$ 3.311.000',
-    a_res:'Reservado / Vendido', a_res_sub:'R$ 533.400',
-    a_ref:'Em Reforma', a_ref_sub:'R$ 701.600',
-    a_outros:'Outros', a_outros_sub:'R$ 108.000',
-    a_categ:'Por categoria — armazém',
-    a_disp_leg:'Disponível', a_res_leg:'Reservado', a_ref_leg:'Reforma',
-    a_tbl_disp:'Disponíveis — por modelo', a_tbl_disp_count:'58 unidades',
-    a_tbl_ref:'Em Reforma', a_tbl_ref_count:'13 unidades',
-    th_cat:'Categoria', th_mod:'Modelo', th_qtd:'Qtd', th_pun:'Preço Un', th_tot:'Total',
-    th_prob:'Problema', th_val:'Valor',
-    v_title:'Vitrines — Parceiros', v_sub:'16 máquinas alocadas em parceiros / escolas · R$ 621.400',
-    v_ativos:'Parceiros ativos', v_ativos_sub:'de 11 cadastrados',
-    v_maq:'Máquinas em vitrine', v_maq_sub:'R$ 621.400',
-    v_sem:'Sem máquinas cadastradas', v_sem_sub:'Diego, Fred, Royal + KIO*',
-    v_bar_title:'Distribuição por parceiro — valor',
-    v_bar_sub:'100% = R$ 621.400 em máquinas com preço identificado',
-    v_rank_title:'Ranking de parceiros', v_rank_sub:'ordenado por valor',
-    v_maq_label:'maq.', v_sem_label:'Sem máquinas:',
-    ct_title:'CT — Moema', ct_sub:'13 itens · "em moema" / "vai pra moema" + vitrine Latine',
-    ct_total:'Total de itens', ct_total_sub:'Trânsito + Latine',
-    ct_val:'Valor identificado', ct_val_sub:'Parcial — 2 modelos sem preço',
-    ct_tbl1:'Em trânsito (via sheets de equipamento)', ct_tbl1_count:'6 itens',
-    ct_tbl2:'Vitrine Latine — alocado no CT', ct_tbl2_count:'7 máquinas',
-    th_equip:'Equipamento', th_status:'Status original',
-    ct_note:'⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.',
-    k_title:'Por Categoria', k_sub:'Todos os locais consolidados — ordenado por valor total',
-    k_tbl:'Resumo por tipo de equipamento', k_tbl_count:'117 total',
-    th_disp2:'Disponível', th_res2:'Reservado', th_ref2:'Reforma', th_vit2:'Vitrine', th_ct2:'CT', th_dist:'Distribuição',
-    alert1:'⚠ Modelos sem preço na tabela (VI-16A, SM-500, SM-DMI16, 7210E, SACO, S903PZ, Mymzd600) não integram o valor total — o valor real é superior ao apresentado.',
-    alert2:'⚠ Latine (#6) classificada como CT (Moema). 2 modelos ainda sem preço na tabela Aux (VI-16A, SM-500) — valor de R$ 489.590 pode estar subestimado.',
-  },
-  zh: {
-    nav0:'總覽', nav1:'倉庫', nav2:'展示點', nav3:'CT — 莫瑪', nav4:'按類別',
-    hItems:'117 台設備',
-    c_title:'綜合總覽',
-    c_sub:'所有地點 · 所有類別 · 參考日期 31/03/2026',
-    m_total_eq:'設備總數', m_total_eq_sub:'大型設備 + 展示點 + CT',
-    m_total_val:'已識別總價值', m_total_val_sub:'未列價格型號不計入',
-    m_disp:'可售庫存', m_res:'已預訂／已售出', m_ref:'維修中', m_vit:'展示中', m_ct:'CT — 莫瑪',
-    m_disp_sub:'R$ 3.311.000', m_res_sub:'R$ 533.400', m_ref_sub:'R$ 701.600', m_vit_sub:'R$ 621.400', m_ct_sub:'R$ 489.590（部分）',
-    s_local:'按地點分佈',
-    s_arm:'倉庫', s_arm_sub:'R$ 4.654.000',
-    s_vit2:'展示點（合作夥伴）', s_vit2_sub:'R$ 621.400',
-    s_ct2:'CT — 莫瑪', s_ct2_sub:'R$ 489.590 *部分',
-    s_catval:'按類別統計價值', s_catval_sub:'所有地點合併 — 按價值排序',
-    d_status_title:'庫存構成 — 按狀態', d_status_sub:'100% = R$ 5.764.990（已識別）',
-    d_local_title:'庫存構成 — 按地點',  d_local_sub:'100% = R$ 5.764.990（已識別）',
-    a_title:'倉庫', a_sub:'88 台設備 · 自有實體庫存',
-    a_disp:'可售', a_disp_sub:'R$ 3.311.000',
-    a_res:'已預訂／已售', a_res_sub:'R$ 533.400',
-    a_ref:'維修中', a_ref_sub:'R$ 701.600',
-    a_outros:'其他', a_outros_sub:'R$ 108.000',
-    a_categ:'按類別 — 倉庫',
-    a_disp_leg:'可售', a_res_leg:'已預訂', a_ref_leg:'維修中',
-    a_tbl_disp:'可售設備 — 按型號', a_tbl_disp_count:'58 台',
-    a_tbl_ref:'維修中設備', a_tbl_ref_count:'13 台',
-    th_cat:'類別', th_mod:'型號', th_qtd:'數量', th_pun:'單價', th_tot:'小計',
-    th_prob:'問題說明', th_val:'價值',
-    v_title:'展示點 — 合作夥伴', v_sub:'16 台設備分配於合作夥伴／學校 · R$ 621.400',
-    v_ativos:'活躍合作夥伴', v_ativos_sub:'共 11 個已登記',
-    v_maq:'展示中設備', v_maq_sub:'R$ 621.400',
-    v_sem:'無設備登記', v_sem_sub:'Diego、Fred、Royal + KIO*',
-    v_bar_title:'合作夥伴分佈 — 按價值',
-    v_bar_sub:'100% = R$ 621.400（已有價格設備）',
-    v_rank_title:'合作夥伴排名', v_rank_sub:'按價值排序',
-    v_maq_label:'台', v_sem_label:'無設備：',
-    ct_title:'CT — 莫瑪', ct_sub:'13 項 · 「在莫瑪」/「前往莫瑪」+ Latine 展示',
-    ct_total:'設備總數', ct_total_sub:'在途 + Latine',
-    ct_val:'已識別價值', ct_val_sub:'部分 — 2 個型號無報價',
-    ct_tbl1:'在途設備（來自各設備工作表）', ct_tbl1_count:'6 項',
-    ct_tbl2:'Latine 展示 — 分配至 CT', ct_tbl2_count:'7 台',
-    th_equip:'設備名稱', th_status:'原始狀態',
-    ct_note:'⚠ Latine（#6）歸類為 CT（莫瑪）。Aux 表中仍有 2 個型號無報價（VI-16A、SM-500）— R$ 489.590 的價值可能被低估。',
-    k_title:'按類別', k_sub:'所有地點合併 — 按總價值排序',
-    k_tbl:'按設備類型彙總', k_tbl_count:'共 117 台',
-    th_disp2:'可售', th_res2:'已預訂', th_ref2:'維修', th_vit2:'展示', th_ct2:'CT', th_dist:'分佈',
-    alert1:'⚠ 以下型號在 Aux 表中無報價（VI-16A、SM-500、SM-DMI16、7210E、SACO、S903PZ、Mymzd600），不計入總價值 — 實際庫存價值高於所示數字。',
-    alert2:'⚠ Latine（#6）歸類為 CT（莫瑪）。Aux 表中仍有 2 個型號無報價（VI-16A、SM-500）— R$ 489.590 的價值可能被低估。',
-  }
-};
-
-let currentLang = 'pt';
-
 function toggleLang() {
   currentLang = currentLang === 'pt' ? 'zh' : 'pt';
   document.getElementById('lang-btn').textContent = currentLang === 'pt' ? '中文' : 'PT';
   document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'zh-TW';
   applyLang();
+}
+
+function buildArmazemCatLabels() {
+  // Update text labels inside the already-built armazem category chart
+  const t = i18n[currentLang] || i18n.pt;
+  // Re-render armazem category list with current lang
+  const c = document.getElementById('armazem-cat-list');
+  if (!c) return;
+  c.innerHTML = '';
+  const arm = catData.filter(d => d.disp+d.res+d.ref > 0);
+  const maxVal = Math.max(...arm.map(d => d.disp+d.res+d.ref));
+  const BAR_H = 180;
+
+  // Rebuild legend
+  c.innerHTML = `<div style="display:flex;gap:20px;margin-bottom:20px;font-size:12px;font-weight:600">
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--green);display:inline-block"></span><span data-i18n="a_disp_leg">${t.a_disp_leg}</span></span>
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--amber);display:inline-block"></span><span data-i18n="a_res_leg">${t.a_res_leg}</span></span>
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--red);display:inline-block"></span><span data-i18n="a_ref_leg">${t.a_ref_leg}</span></span>
+  </div>`;
+
+  const chart = document.createElement('div');
+  chart.style.cssText = `display:flex;align-items:flex-end;gap:0;padding:0 0 0 40px;border-bottom:2px solid var(--border2);position:relative;overflow-x:auto;min-height:${BAR_H+80}px;`;
+  const gridWrap = document.createElement('div');
+  gridWrap.style.cssText = `position:absolute;top:0;left:40px;right:0;height:${BAR_H}px;pointer-events:none`;
+  [0,25,50,75,100].forEach(pct => {
+    const y = BAR_H - (pct/100)*BAR_H;
+    const line = document.createElement('div');
+    line.style.cssText = `position:absolute;left:0;right:0;top:${y}px;border-top:1px dashed var(--border);display:flex;align-items:center`;
+    if (pct > 0) {
+      const label = document.createElement('span');
+      const val = Math.round(pct/100*maxVal);
+      label.style.cssText = `position:absolute;left:-38px;font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;width:34px;text-align:right`;
+      label.textContent = val;
+      line.appendChild(label);
+    }
+    gridWrap.appendChild(line);
+  });
+  chart.appendChild(gridWrap);
+
+  arm.forEach((d, i) => {
+    const t2 = i18n[currentLang] || i18n.pt;
+    const dispH = (d.disp/maxVal)*BAR_H;
+    const resH  = (d.res/maxVal)*BAR_H;
+    const refH  = (d.ref/maxVal)*BAR_H;
+    const tot   = d.disp+d.res+d.ref;
+    const col = document.createElement('div');
+    col.style.cssText = `display:flex;flex-direction:column;align-items:center;flex:1;min-width:70px;max-width:120px;padding:0 6px;cursor:default;`;
+    const topLabel = document.createElement('div');
+    topLabel.style.cssText = `font-size:11px;font-weight:700;color:var(--navy);margin-bottom:4px;font-family:'DM Mono',monospace`;
+    topLabel.textContent = tot;
+    const barGroup = document.createElement('div');
+    barGroup.style.cssText = `width:100%;display:flex;flex-direction:column;justify-content:flex-end;height:${BAR_H}px;border-radius:6px 6px 0 0;overflow:hidden;`;
+    [[d.ref,refH,'var(--red)'],[d.res,resH,'var(--amber)'],[d.disp,dispH,'var(--green)']].forEach(([val,h,col2]) => {
+      if (val > 0) {
+        const seg = document.createElement('div');
+        seg.style.cssText = `width:100%;background:${col2};height:0;transition:height 0.9s cubic-bezier(.4,0,.2,1) ${i*0.06}s`;
+        seg.dataset.h = h+'px';
+        barGroup.appendChild(seg);
+      }
+    });
+    const nameLabel = document.createElement('div');
+    nameLabel.style.cssText = `font-size:11px;font-weight:600;color:var(--navy);margin-top:8px;text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);height:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;`;
+    nameLabel.textContent = d.name;
+    col.appendChild(topLabel); col.appendChild(barGroup); col.appendChild(nameLabel);
+    chart.appendChild(col);
+  });
+  c.appendChild(chart);
+
+  const detail = document.createElement('div');
+  detail.style.cssText = `margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px`;
+  arm.forEach(d => {
+    const t2 = i18n[currentLang] || i18n.pt;
+    const tot = d.disp+d.res+d.ref;
+    const card = document.createElement('div');
+    card.style.cssText = `background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px`;
+    card.innerHTML = `
+      <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px">${d.name}</div>
+      <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:4px">${fmtBRL(d.valor)}</div>
+      <div style="display:flex;flex-direction:column;gap:3px;font-size:11px">
+        ${d.disp>0?`<span style="color:var(--green)">✓ ${d.disp} ${t2.a_disp_leg.toLowerCase()}</span>`:''}
+        ${d.res>0?`<span style="color:var(--amber)">↗ ${d.res} ${t2.a_res_leg.toLowerCase()}</span>`:''}
+        ${d.ref>0?`<span style="color:var(--red)">⚙ ${d.ref} ${t2.a_ref_leg.toLowerCase()}</span>`:''}
+      </div>`;
+    detail.appendChild(card);
+  });
+  c.appendChild(detail);
+  setTimeout(() => {
+    chart.querySelectorAll('[data-h]').forEach(el => { el.style.height = el.dataset.h; });
+  }, 120);
 }
 
 function applyLang() {
@@ -1044,10 +1133,16 @@ function applyLang() {
     const key = el.dataset.i18n;
     if (t[key] !== undefined) el.textContent = t[key];
   });
-  // Nav buttons
+  // Nav buttons — new order: Consolidado, Por Categoria, Armazém, Vitrines, CT
   const navBtns = document.querySelectorAll('nav button');
-  ['nav0','nav1','nav2','nav3','nav4'].forEach((k,i) => { if(navBtns[i]) navBtns[i].textContent = t[k]; });
+  const navKeys = ['nav0','nav4','nav1','nav2','nav3'];
+  navKeys.forEach((k,i) => { if(navBtns[i]) navBtns[i].textContent = t[k]; });
+
+  // Rebuild JS-generated content with new language
+  buildCatTable();
+  buildArmazemCatLabels();
 }
+
 
 
 function buildDonuts() {
@@ -1160,6 +1255,13 @@ function buildVitrineBar() {
     </div>`;
   }).join('');
 }
+
+// ── INIT (all functions defined above) ──────────────────────
+buildCatBars();
+buildArmazemCatLabels();
+buildCatTable();
+buildDonuts();
+buildVitrineBar();
 </script>
 </body>
 </html>
